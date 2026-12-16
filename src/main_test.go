@@ -34,11 +34,14 @@ func TestRun(t *testing.T) {
 	makeBib(buf, []bibEntry{entry})
 
 	bufStr := buf.String()
-	if !strings.HasPrefix(bufStr, `<ul class="year-group"`) {
-		t.Errorf("expected year group <ul> but got %q...", bufStr[:30])
+	if !strings.HasPrefix(bufStr, `<section class="year-group" data-year="2024">`) {
+		t.Errorf("expected year group <section> but got %q...", bufStr[:45])
 	}
-	if !strings.HasSuffix(bufStr, "</ul>\n") {
-		t.Errorf("expected </ul> but got %q", bufStr[len(bufStr)-10:])
+	if !strings.Contains(bufStr, `<h2 class="year-heading">2024</h2><span class="year-count">1 paper</span>`) {
+		t.Errorf("expected year header with count in %q", bufStr)
+	}
+	if !strings.HasSuffix(bufStr, "</section>\n") {
+		t.Errorf("expected </section> but got %q", bufStr[len(bufStr)-15:])
 	}
 }
 

@@ -179,7 +179,12 @@ Icons taken without modification from
     }
 
     for (const group of document.querySelectorAll(".year-group")) {
-      group.hidden = !group.querySelector("li:not([hidden])");
+      const visibleInGroup = group.querySelectorAll("li.paper-entry:not([hidden])").length;
+      group.hidden = visibleInGroup === 0;
+      const yearCount = group.querySelector(".year-count");
+      if (yearCount) {
+        yearCount.textContent = visibleInGroup + " " + pluralize(visibleInGroup, "paper", "papers");
+      }
     }
 
     resultCount.textContent = visibleCount + " " + pluralize(visibleCount, "paper", "papers");

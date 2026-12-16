@@ -2,6 +2,7 @@ package main
 
 import (
 	"bytes"
+	"fmt"
 	"html/template"
 	"io"
 	"sort"
@@ -40,21 +41,34 @@ var bibEntryTemplate = template.Must(template.New("bib-entry").Parse(`<li id="{{
 </li>
 `))
 
-func makeBib(to io.Writer, bibEntries []bibEntry) {
-	previousYear := ""
-	for _, entry := range bibEntries {
-		year := toStr(entry.Fields["year"])
-		if year != previousYear {
-			if previousYear != "" {
-				mustFprintln(to, "</ul>")
-			}
-			mustFprintf(to, "<ul class=\"year-group\" data-year=\"%s\">\n", template.HTMLEscapeString(year))
-			previousYear = year
-		}
-		mustFprint(to, makeBibEntry(&entry))
+func pluralizePapers(count int) string {
+	if count == 1 {
+		return "1 paper"
 	}
-	if previousYear != "" {
+	return fmt.Sprintf("%d papers", count)
+}
+
+func makeBib(to io.Writer, bibEntries []bibEntry) {
+	for i := 0; i < len(bibEntries); {
+		year := toStr(bibEntries[i].Fields["year"])
+		j := i + 1
+		for j < len(bibEntries) && toStr(bibEntries[j].Fields["year"]) == year {
+			j++
+		}
+		escapedYear := template.HTMLEscapeString(year)
+		label := escapedYear
+		if label == "" {
+			label = "Undated"
+		}
+		mustFprintf(to, "<section class=\"year-group\" data-year=\"%s\">\n", escapedYear)
+		mustFprintf(to, "<header class=\"year-header\"><h2 class=\"year-heading\">%s</h2><span class=\"year-count\">%s</span></header>\n", label, pluralizePapers(j-i))
+		mustFprintln(to, "<ul class=\"paper-list\">")
+		for k := i; k < j; k++ {
+			mustFprint(to, makeBibEntry(&bibEntries[k]))
+		}
 		mustFprintln(to, "</ul>")
+		mustFprintln(to, "</section>")
+		i = j
 	}
 }
 
