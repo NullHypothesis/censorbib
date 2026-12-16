@@ -13,6 +13,7 @@ const headerTemplate = `
 
 <head>
   <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <title>The Internet censorship bibliography</title>
   <link rel="icon" href="assets/favicon-32.png"  sizes="32x32">
@@ -152,6 +153,7 @@ const headerTemplate = `
     margin: 0;
     padding: 0.7em 1em;
     border-bottom: 1px solid var(--divider);
+    scroll-margin-top: 5.5em;
     transition: background-color 0.15s ease;
   }
   .paper-entry:last-child {
@@ -184,8 +186,10 @@ const headerTemplate = `
     padding: 0 0.1em;
   }
   #footer {
+    margin: 1.5em 1em 2em;
     text-align: center;
-    line-height: 20px;
+    font-size: 0.88em;
+    color: var(--muted);
   }
   .icon {
     height: 1em;
@@ -256,7 +260,12 @@ const headerTemplate = `
   }
   #right-header {
     flex: 1;
+    display: flex;
+    flex-direction: column;
     background: #2b3036 url('assets/research-power-tools-cover.jpg') center top / cover no-repeat;
+  }
+  #right-header > .flex-column {
+    flex: 1;
   }
   .round-shadow {
     border-radius: 10px;
@@ -307,18 +316,21 @@ const headerTemplate = `
     color: #efa5bd;
   }
   #search-form {
+    position: sticky;
+    top: 0.5em;
+    z-index: 10;
     display: flex;
     align-items: center;
     gap: 0.75em;
     margin: 1em;
-    padding: 0.75em;
+    padding: 0.75em 1em;
     background: var(--surface);
     border-radius: 10px;
     border: 1px solid var(--border);
     box-shadow: var(--shadow);
   }
   #search-form label {
-    font-weight: bold;
+    font-weight: 600;
   }
   #search-input {
     flex: 1;
@@ -331,8 +343,10 @@ const headerTemplate = `
     color: var(--text);
   }
   #result-count {
+    font-size: 0.9em;
     color: var(--muted);
     white-space: nowrap;
+    font-variant-numeric: tabular-nums;
   }
   #no-results {
     margin: 1em;
@@ -435,6 +449,7 @@ const headerTemplate = `
   @media (max-width: 720px) {
     .paper-entry {
       grid-template-columns: minmax(0, 1fr);
+      scroll-margin-top: 1em;
     }
     .icons {
       grid-column: 1;
@@ -465,9 +480,10 @@ const headerTemplate = `
       gap: 0.65em 1.25em;
     }
     #right-header {
-      min-height: 240px;
+      min-height: 260px;
     }
     #search-form {
+      position: static;
       align-items: stretch;
       flex-direction: column;
     }
