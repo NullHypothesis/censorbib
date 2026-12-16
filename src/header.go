@@ -22,39 +22,41 @@ const headerTemplate = `
   <style>
   :root {
     color-scheme: light dark;
-    --page: #ddd;
-    --surface: #f5f5f5;
+    --page: #f1f3f5;
+    --surface: #ffffff;
     --text: #222;
-    --muted: #666;
-    --border: #c0c0c0;
-    --shadow: #bbb;
+    --muted: #5c6670;
+    --border: #d8dde3;
+    --shadow: 0 1px 3px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15, 23, 42, 0.04);
+    --dialog-shadow: 0 12px 32px rgba(15, 23, 42, 0.22);
     --link: #0b61a4;
     --visited: #033e6b;
     --highlight: #ffb772;
     --mark-text: #222;
     --input: #fff;
-    --input-border: #aaa;
-    --row-hover: rgba(0, 0, 0, 0.035);
-    --divider: rgba(0, 0, 0, 0.09);
-    --year-header-bg: rgba(0, 0, 0, 0.03);
+    --input-border: #c5ccd4;
+    --row-hover: #f8f9fa;
+    --divider: rgba(15, 23, 42, 0.08);
+    --year-header-bg: #f8f9fa;
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --page: #171c22;
-      --surface: #222a33;
+      --page: #13181e;
+      --surface: #1d242d;
       --text: #e7e5df;
-      --muted: #b2bac4;
-      --border: #404c5a;
-      --shadow: #101419;
+      --muted: #aab3be;
+      --border: #303a47;
+      --shadow: 0 2px 8px rgba(0, 0, 0, 0.32), 0 1px 2px rgba(0, 0, 0, 0.2);
+      --dialog-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
       --link: #91c5ed;
       --visited: #c4b2df;
       --highlight: #493a28;
       --mark-text: #f5dfb8;
-      --input: #1b222a;
-      --input-border: #596779;
-      --row-hover: rgba(255, 255, 255, 0.045);
-      --divider: rgba(255, 255, 255, 0.08);
-      --year-header-bg: rgba(255, 255, 255, 0.035);
+      --input: #161c24;
+      --input-border: #3d4958;
+      --row-hover: rgba(255, 255, 255, 0.04);
+      --divider: rgba(255, 255, 255, 0.07);
+      --year-header-bg: rgba(255, 255, 255, 0.03);
     }
     .icon,
     .top-icon {
@@ -87,7 +89,7 @@ const headerTemplate = `
     border-radius: 10px;
     border: 1px solid var(--border);
     background: var(--surface);
-    box-shadow: 2px 2px 5px var(--shadow);
+    box-shadow: var(--shadow);
     overflow: hidden;
   }
   .year-group:first-child {
@@ -248,14 +250,9 @@ const headerTemplate = `
     flex: 4;
     background: var(--surface);
     margin-right: 0.5em;
-    border-radius: 10px;
-    border: 1px solid var(--border);
-    box-shadow: 2px 2px 5px var(--shadow);
-    overflow: hidden; /* For child elements to inherit rounded corners. */
   }
   #right-header {
     flex: 1;
-    background: var(--surface);
     margin-left: 0.5em;
     background: #333 url('assets/research-power-tools-cover.jpg') no-repeat;
     background-size: 100%;
@@ -263,7 +260,7 @@ const headerTemplate = `
   .round-shadow {
     border-radius: 10px;
     border: 1px solid var(--border);
-    box-shadow: 2px 2px 5px var(--shadow);
+    box-shadow: var(--shadow);
     overflow: hidden; /* For child elements to inherit rounded corners. */
   }
   .flex-row {
@@ -309,7 +306,7 @@ const headerTemplate = `
     background: var(--surface);
     border-radius: 10px;
     border: 1px solid var(--border);
-    box-shadow: 2px 2px 5px var(--shadow);
+    box-shadow: var(--shadow);
   }
   #search-form label {
     font-weight: bold;
@@ -336,7 +333,7 @@ const headerTemplate = `
     background: var(--surface);
     border-radius: 10px;
     border: 1px solid var(--border);
-    box-shadow: 2px 2px 5px var(--shadow);
+    box-shadow: var(--shadow);
   }
   #bibtex-modal[hidden] {
     display: none;
@@ -361,7 +358,7 @@ const headerTemplate = `
     background: var(--surface);
     border-radius: 10px;
     border: 1px solid var(--border);
-    box-shadow: 2px 2px 10px #333;
+    box-shadow: var(--dialog-shadow);
   }
   #bibtex-dialog header {
     display: flex;
