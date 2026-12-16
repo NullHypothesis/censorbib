@@ -38,6 +38,7 @@ const headerTemplate = `
     --row-hover: #f8f9fa;
     --divider: rgba(15, 23, 42, 0.08);
     --year-header-bg: #f8f9fa;
+    --button-primary-text: #ffffff;
   }
   @media (prefers-color-scheme: dark) {
     :root {
@@ -57,17 +58,11 @@ const headerTemplate = `
       --row-hover: rgba(255, 255, 255, 0.04);
       --divider: rgba(255, 255, 255, 0.07);
       --year-header-bg: rgba(255, 255, 255, 0.03);
+      --button-primary-text: #13181e;
     }
     .icon,
     .top-icon {
       filter: invert(88%);
-    }
-    .icons .icon:hover {
-      background-color: transparent;
-    }
-    .icons a:hover {
-      background-color: var(--highlight);
-      border-radius: 25%;
     }
   }
   body {
@@ -135,9 +130,6 @@ const headerTemplate = `
   a:hover {
     text-decoration: underline;
   }
-  .icons a:hover {
-    text-decoration: none;
-  }
   p {
     margin: 0px;
   }
@@ -199,20 +191,25 @@ const headerTemplate = `
     height: 1em;
     width: 1em;
     display: block;
-    border-radius: 25%;
-    transition: background-color 0.3s ease;
-    padding: 0.5em;
-    overflow: visible;
-  }
-  .icon:hover {
-    background-color: var(--highlight);
-    cursor: pointer;
+    opacity: 0.62;
+    transition: opacity 0.18s ease;
   }
   .icons a {
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    padding: 0.45em;
+    border-radius: 6px;
     line-height: 0;
+    transition: background-color 0.18s ease;
+  }
+  .icons a:hover {
+    background-color: var(--highlight);
+    text-decoration: none;
+  }
+  .icons a:hover .icon,
+  .icons a:focus-visible .icon {
+    opacity: 1;
   }
   a:focus-visible,
   input:focus-visible,
@@ -226,6 +223,7 @@ const headerTemplate = `
     align-self: center;
     display: inline-flex;
     align-items: center;
+    gap: 0.15em;
   }
   .top-icon {
     height: 1em;
@@ -346,56 +344,91 @@ const headerTemplate = `
     border: 1px solid var(--border);
     box-shadow: var(--shadow);
   }
-  #bibtex-modal[hidden] {
-    display: none;
-  }
   #bibtex-modal {
     position: fixed;
     inset: 0;
     z-index: 100;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 8vh 1em 1em;
+  }
+  #bibtex-modal[hidden] {
+    display: none;
   }
   #bibtex-backdrop {
     position: absolute;
     inset: 0;
     background: rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(2px);
   }
   #bibtex-dialog {
     position: relative;
-    max-width: min(760px, calc(100vw - 2em));
-    max-height: calc(100vh - 2em);
-    margin: 1em auto;
+    width: min(760px, calc(100vw - 2em));
+    max-height: calc(100vh - 12vh);
     display: flex;
     flex-direction: column;
     background: var(--surface);
     border-radius: 10px;
     border: 1px solid var(--border);
     box-shadow: var(--dialog-shadow);
+    overflow: hidden;
   }
   #bibtex-dialog header {
     display: flex;
     align-items: center;
     gap: 0.5em;
-    padding: 0.75em;
+    padding: 0.75em 1em;
     border-bottom: 1px solid var(--border);
   }
   #bibtex-title {
     flex: 1;
     margin: 0;
     color: var(--text);
-    font-size: 1.1em;
+    font-size: 1.05em;
+    font-weight: 600;
   }
   #bibtex-copy-status {
+    font-size: 0.85em;
     color: var(--muted);
     min-width: 4.5em;
     text-align: right;
   }
+  #bibtex-dialog button {
+    font: inherit;
+    font-size: 0.88em;
+    font-weight: 500;
+    padding: 0.4em 0.85em;
+    border-radius: 6px;
+    border: 1px solid var(--input-border);
+    background: var(--input);
+    color: var(--text);
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+  }
+  #bibtex-dialog button:hover {
+    background: var(--row-hover);
+    border-color: var(--muted);
+  }
+  #bibtex-dialog #bibtex-copy {
+    background: var(--link);
+    border-color: var(--link);
+    color: var(--button-primary-text);
+  }
+  #bibtex-dialog #bibtex-copy:hover {
+    background: var(--link);
+    border-color: var(--link);
+    opacity: 0.9;
+  }
   #bibtex-content {
     margin: 0;
-    padding: 1em;
+    padding: 1.1em 1.25em;
     overflow: auto;
     white-space: pre-wrap;
-    font-size: 0.9em;
-    line-height: 1.35;
+    tab-size: 2;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    font-size: 0.88em;
+    line-height: 1.5;
     background: var(--input);
     color: var(--text);
   }
